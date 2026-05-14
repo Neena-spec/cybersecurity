@@ -1,0 +1,779 @@
+# Cybersecurity Threat Alert Summarizer
+
+## PROBLEM STATEMENT
+
+Security analysts are overwhelmed by a continuous stream of threat intelligence feeds and alerts, making it difficult to prioritize and respond effectively. Manually reviewing alerts and summarizing actionable insights is time-consuming and error-prone. An AI solution that consolidates threat data and generates concise summaries can improve response times and threat mitigation.
+
+---
+
+## Data Considerations (Guidelines):
+
+* Access to public cybersecurity threat feeds and APIs, sample alert logs, and threat taxonomy datasets.
+* Feel free to generate synthetic data where appropriate using the provided environment.
+
+---
+
+## SOLUTION EXPECTATIONS
+
+An interactive web dashboard displaying AI-generated alert summaries, threat categories, and response recommendations, with query interface and exportable reports.
+
+Deliverables include:
+
+* the threat summarizer app
+* user instructions
+* technical documentation
+
+Be creative to go beyond as you solve the above needs.
+
+=================================================================================
+You are an expert full-stack AI engineer and cybersecurity solution architect.
+
+Build a beginner-friendly but professional AI-powered web application called:
+
+"CyberShield AI – Cybersecurity Threat Alert Summarizer"
+
+The application should be hackathon-ready, visually modern, production-style, and fully functional end-to-end.
+
+--------------------------------------------------
+PROJECT GOAL
+--------------------------------------------------
+
+Security analysts receive too many raw cybersecurity alerts and logs. The system should help analysts by:
+
+1. Summarizing raw cybersecurity alerts using AI
+2. Classifying threat severity
+3. Providing AI-generated remediation recommendations
+4. Allowing users to chat with a cybersecurity knowledge assistant
+5. Displaying alerts in a modern dashboard UI
+6. Using RAG for cybersecurity knowledge retrieval
+
+The project should focus on simplicity, usability, and strong UI/UX rather than enterprise complexity.
+
+--------------------------------------------------
+TECH STACK
+--------------------------------------------------
+
+Frontend:
+- Next.js (latest stable)
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Framer Motion
+- Recharts for analytics
+- Lucide icons
+
+Backend:
+- FastAPI (Python)
+- REST APIs
+
+AI Stack:
+- OpenAI GPT models
+- LangChain
+- Basic RAG pipeline
+- ChromaDB vector database
+
+Deployment Ready:
+- Docker support
+- Environment variable setup
+- Clean README
+
+--------------------------------------------------
+CORE FEATURES
+--------------------------------------------------
+
+1. AI ALERT SUMMARIZER
+- User can paste raw cybersecurity alerts/logs
+- AI generates:
+  - concise summary
+  - severity level
+  - threat category
+  - remediation recommendations
+
+Example output:
+- Summary
+- Severity: High
+- Threat Type: Brute Force Attack
+- Recommendation: Block IP and enable MFA
+
+--------------------------------------------------
+
+2. THREAT SEVERITY CLASSIFICATION
+Supported severity levels:
+- Low
+- Medium
+- High
+- Critical
+
+Threat categories:
+- Malware
+- Phishing
+- Ransomware
+- Brute Force
+- DDoS
+- Insider Threat
+- Reconnaissance
+
+--------------------------------------------------
+
+3. RAG-BASED CYBERSECURITY CHATBOT
+Build a chatbot where users can ask:
+- What is phishing?
+- How does ransomware work?
+- How to stop brute-force attacks?
+- Explain MITRE ATT&CK techniques
+
+Use:
+- LangChain retrieval pipeline
+- ChromaDB
+- OpenAI embeddings
+
+Create a small local cybersecurity knowledge base using:
+- sample MITRE ATT&CK data
+- cybersecurity notes
+- CVE examples
+- threat intelligence text files
+
+--------------------------------------------------
+
+4. MODERN DASHBOARD UI
+Create a beautiful responsive dashboard with:
+- Threat summary cards
+- Severity statistics
+- Pie charts
+- Alert tables
+- AI-generated recommendations
+- Animated UI components
+
+Pages:
+- Dashboard
+- Alert Analyzer
+- AI Chatbot
+- Reports
+- Settings
+
+--------------------------------------------------
+
+5. SAMPLE ALERT DATA
+Generate synthetic cybersecurity alerts in JSON format.
+
+Example:
+{
+  "timestamp": "2026-05-14T10:20:00Z",
+  "source_ip": "192.168.1.10",
+  "event": "Multiple failed SSH login attempts detected",
+  "system": "Production Server",
+  "status": "Suspicious"
+}
+
+Include at least:
+- brute force examples
+- phishing examples
+- ransomware examples
+- malware examples
+
+--------------------------------------------------
+
+6. EXPORTABLE REPORTS
+Allow users to:
+- download AI-generated reports
+- export summaries as PDF
+
+--------------------------------------------------
+AI WORKFLOW
+--------------------------------------------------
+
+When a user submits an alert:
+
+Step 1:
+Parse alert data
+
+Step 2:
+Use OpenAI GPT model to:
+- summarize alert
+- classify severity
+- generate recommendations
+
+Step 3:
+Store alert locally
+
+Step 4:
+Display results in dashboard
+
+--------------------------------------------------
+RAG WORKFLOW
+--------------------------------------------------
+
+1. Load cybersecurity documents
+2. Create embeddings
+3. Store in ChromaDB
+4. Retrieve relevant documents
+5. Generate grounded answers
+
+--------------------------------------------------
+UI REQUIREMENTS
+--------------------------------------------------
+
+Design style:
+- modern SOC dashboard
+- dark mode cybersecurity aesthetic
+- clean enterprise UI
+- animated cards
+- responsive layout
+
+Include:
+- sidebar navigation
+- top navbar
+- loading states
+- toast notifications
+- AI typing animations
+
+Use professional emojis carefully.
+
+--------------------------------------------------
+FOLDER STRUCTURE
+--------------------------------------------------
+
+frontend/
+backend/
+backend/app/
+backend/routes/
+backend/services/
+backend/rag/
+backend/data/
+backend/models/
+vector_db/
+
+--------------------------------------------------
+BACKEND REQUIREMENTS
+--------------------------------------------------
+
+Create:
+- FastAPI app
+- API routes
+- OpenAI service
+- RAG service
+- alert analysis endpoint
+- chatbot endpoint
+
+Use:
+- pydantic models
+- async APIs
+- proper error handling
+
+--------------------------------------------------
+FRONTEND REQUIREMENTS
+--------------------------------------------------
+
+Create:
+- reusable components
+- alert cards
+- charts
+- chatbot UI
+- file upload
+- responsive dashboard
+
+Use:
+- App Router
+- TypeScript
+- clean component structure
+
+--------------------------------------------------
+ENVIRONMENT VARIABLES
+--------------------------------------------------
+
+Provide .env.example files for:
+- OPENAI_API_KEY
+- backend URL
+- vector DB configs
+
+--------------------------------------------------
+README REQUIREMENTS
+--------------------------------------------------
+
+Generate a professional README with:
+- project overview
+- features
+- architecture
+- setup steps
+- screenshots placeholders
+- API setup
+- future scope
+
+
+--------------------------------------------------
+IMPORTANT CONSTRAINTS
+--------------------------------------------------
+
+- Keep implementation beginner-friendly
+- Avoid unnecessary enterprise complexity
+- Prioritize clean architecture
+- Prioritize UI quality
+- Make code readable and modular
+- Add comments for important logic
+- Ensure project runs locally easily
+
+--------------------------------------------------
+DELIVERABLES
+--------------------------------------------------
+
+Generate:
+1. Full frontend code
+2. Full backend code
+3. Sample cybersecurity dataset
+4. RAG setup
+5. README
+6. Docker files
+7. API integration
+8. Clean project structure
+
+The application should feel like a real AI cybersecurity analyst assistant suitable for an AI competition demo.
+```
+
+Useful references for Codex prompting structure and best practices: ([help.openai.com][1])
+
+[1]: https://help.openai.com/en/articles/11096431-openai-codex-ligetting-started?utm_source=chatgpt.com "OpenAI Codex CLI – Getting Started | OpenAI Help Center"
+
+---------------------------------------------------------------------------------------------------------------
+Phase 1 → Project Setup
+Phase 2 → Backend APIs
+Phase 3 → AI Integration
+Phase 4 → RAG System
+Phase 5 → Frontend Dashboard
+Phase 6 → Chatbot UI
+Phase 7 → Analytics & Charts
+Phase 8 → PDF Export
+Phase 9 → Docker & Deployment
+Phase 10 → Final Cleanup
+-----------------------------------------------------------------------------------------------------------------------------
+# Best Way to Use Codex Efficiently
+
+Do NOT give the entire huge prompt at once.
+
+Instead, build the project in **small phases**.
+
+This:
+
+* saves tokens
+* improves code quality
+* reduces hallucinations
+* makes debugging easier
+* keeps architecture clean
+
+---
+
+# Recommended Phase-Wise Development Plan
+
+Use this order:
+
+Phase 1 → Project Setup
+Phase 2 → Backend APIs
+Phase 3 → AI Integration
+Phase 4 → RAG System
+Phase 5 → Frontend Dashboard
+Phase 6 → Chatbot UI
+Phase 7 → Analytics & Charts
+Phase 8 → PDF Export
+Phase 9 → Docker & Deployment
+Phase 10 → Final Cleanup
+```
+
+---=================================================================
+
+# PHASE 1 — Project Foundation
+
+## Goal
+
+Create clean folder structure and setup.
+
+## Prompt
+
+Create the initial full-stack project structure for an AI-powered cybersecurity application called CyberShield AI.
+
+Tech stack:
+- Next.js latest with TypeScript
+- Tailwind CSS
+- shadcn/ui
+- FastAPI backend
+- Docker-ready structure
+
+Requirements:
+- Create frontend and backend folders
+- Configure Tailwind
+- Configure FastAPI starter app
+- Create clean scalable folder structure
+- Add .env.example files
+- Add requirements.txt
+- Add package.json dependencies
+- Add README setup instructions
+
+Do NOT implement business logic yet.
+Only setup architecture and boilerplate.
+```
+
+---
+
+# PHASE 2 — Backend Core APIs
+
+## Goal
+
+Build FastAPI endpoints.
+
+## Prompt
+
+Build the FastAPI backend APIs for CyberShield AI.
+
+Requirements:
+- Create FastAPI routes
+- Add /analyze-alert endpoint
+- Add /health endpoint
+- Add request and response pydantic schemas
+- Add proper error handling
+- Organize code into:
+  - routes
+  - services
+  - models
+  - utils
+
+The analyze-alert endpoint should currently return mocked AI responses.
+
+Do not add OpenAI integration yet.
+```
+
+---
+
+# PHASE 3 — OpenAI AI Integration
+
+## Goal
+
+Connect GPT.
+
+## Prompt
+
+Integrate OpenAI into the FastAPI backend for CyberShield AI.
+
+Requirements:
+- Create OpenAI service
+- Use GPT model for alert summarization
+- Generate:
+  - summary
+  - severity
+  - threat category
+  - remediation recommendation
+
+Input:
+Raw cybersecurity alert text
+
+Output JSON:
+{
+  "summary": "",
+  "severity": "",
+  "threat_type": "",
+  "recommendation": ""
+}
+
+Use environment variables for API keys.
+Keep implementation modular and beginner-friendly.
+```
+
+---
+
+# PHASE 4 — Build RAG Pipeline
+
+## Goal
+
+Add cybersecurity knowledge retrieval.
+
+## Prompt
+
+Build a beginner-friendly RAG pipeline for CyberShield AI using LangChain and ChromaDB.
+
+Requirements:
+- Create local cybersecurity knowledge base
+- Load sample cybersecurity text documents
+- Generate embeddings using OpenAI
+- Store vectors in ChromaDB
+- Create retrieval chain
+- Create chatbot endpoint:
+  /chat
+
+The chatbot should answer cybersecurity questions using retrieved context.
+
+Keep implementation simple and modular.
+```
+
+---
+
+# PHASE 5 — Frontend Dashboard
+
+## Goal
+
+Build the main UI.
+
+## Prompt
+
+Build the frontend dashboard UI for CyberShield AI using Next.js, Tailwind CSS, and shadcn/ui.
+
+Requirements:
+- Responsive dark cybersecurity theme
+- Sidebar navigation
+- Dashboard cards
+- Alert table
+- Threat severity badges
+- AI summary cards
+- Animated UI using Framer Motion
+
+Pages:
+- Dashboard
+- Alert Analyzer
+- Chatbot
+- Reports
+
+Use mock API data initially.
+Focus on clean UI/UX.
+```
+
+---
+
+# PHASE 6 — Alert Analyzer UI + API Integration
+
+## Goal
+
+Connect frontend to backend.
+
+## Prompt
+
+Build the Alert Analyzer page for CyberShield AI.
+
+Requirements:
+- Textarea for raw alerts
+- Analyze button
+- Connect frontend to FastAPI backend
+- Display:
+  - AI summary
+  - severity
+  - threat category
+  - recommendations
+
+Add:
+- loading states
+- toast notifications
+- error handling
+- animated result cards
+
+Use clean TypeScript architecture.
+```
+
+---
+
+# PHASE 7 — Chatbot UI
+
+## Goal
+
+RAG chatbot frontend.
+
+## Prompt
+
+Build the cybersecurity chatbot UI for CyberShield AI.
+
+Requirements:
+- Chat interface similar to ChatGPT
+- User messages
+- AI responses
+- Connect to backend /chat endpoint
+- Typing animation
+- Auto-scroll
+- Responsive design
+
+Theme:
+Modern SOC cybersecurity dashboard aesthetic.
+
+
+---
+
+# PHASE 8 — Charts & Analytics
+
+## Goal
+
+Make demo visually impressive.
+
+## Prompt
+
+Add analytics and charts to the CyberShield AI dashboard using Recharts.
+
+Requirements:
+- Pie chart for threat categories
+- Bar chart for severity distribution
+- Recent alerts timeline
+- Statistics cards
+
+Use synthetic cybersecurity alert data.
+
+Keep charts clean and responsive.
+
+
+---
+
+# PHASE 9 — PDF Export
+
+## Goal
+
+Export reports.
+
+## Prompt
+
+Implement PDF export functionality for CyberShield AI.
+
+Requirements:
+- Export analyzed alerts as PDF
+- Include:
+  - summary
+  - severity
+  - recommendations
+  - timestamp
+
+Add export button in frontend.
+
+Use beginner-friendly implementation.
+
+
+---
+
+# PHASE 10 — Final Polish
+
+## Goal
+
+Production-ready cleanup.
+
+## Prompt
+
+Refactor and optimize the CyberShield AI project.
+
+Requirements:
+- Improve folder structure
+- Add comments
+- Improve error handling
+- Optimize API calls
+- Improve responsiveness
+- Add loading skeletons
+- Improve accessibility
+- Clean reusable components
+- Ensure Docker compatibility
+
+Generate final production-ready README.
+```
+
+---
+
+# Best Codex Workflow Strategy
+
+## DO THIS
+
+### 1. Build One Feature at a Time
+
+Never ask for everything together.
+
+---
+
+### 2. After Each Phase
+
+Run the code locally first.
+
+---
+
+### 3. Fix Errors Before Next Phase
+
+Otherwise bugs compound.
+
+---
+
+### 4. Ask Codex for Small Improvements
+
+Example:
+
+* “Improve loading UI”
+* “Refactor this component”
+* “Optimize this API”
+
+---
+
+# Best Token Saving Tricks
+
+## Instead of:
+
+```txt id="ej5bpb"
+Build complete application
+```
+
+Use:
+
+```txt id="8m9dzv"
+Only generate FastAPI route code for alert analysis.
+```
+
+Much cheaper and better.
+
+---
+
+# Best Practice for Large Files
+
+Ask:
+
+```txt id="uxj2ep"
+Generate only:
+- api.ts
+- alert-service.ts
+- pydantic models
+```
+
+instead of whole backend repeatedly.
+
+---
+
+# Very Important
+
+## Use Codex Like a Senior Developer
+
+Meaning:
+
+* Give small tasks
+* Review output
+* Iterate
+* Refactor later
+
+NOT:
+
+```txt id="h8gk60"
+Build entire enterprise app in one shot
+```
+
+That usually creates messy code.
+
+---
+
+# Ideal Competition Timeline
+
+| Day   | Work           |
+| ----- | -------------- |
+| Day 1 | Backend APIs   |
+| Day 2 | AI Integration |
+| Day 3 | RAG            |
+| Day 4 | Frontend UI    |
+| Day 5 | Integration    |
+| Day 6 | Charts + PDF   |
+| Day 7 | Polish + Demo  |
+
+---
+
+# Highest ROI Features
+
+If time is short:
+
+Priority order:
+
+1. AI alert summarization
+2. Beautiful dashboard
+3. RAG chatbot
+4. Charts
+5. PDF export
+
+These give maximum demo impact.

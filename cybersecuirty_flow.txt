@@ -1,0 +1,242 @@
+Here’s the application flow for CyberShield AI and where AI/OpenAI is used.
+
+**High-Level Flow**
+
+1. User opens the frontend dashboard  
+   File: [frontend/app/page.tsx](C:/cybersecurity/frontend/app/page.tsx)
+
+   The dashboard shows synthetic SOC metrics, charts, alert table, timelines, and AI summary cards. This page is mostly demo/mock data right now.
+
+2. User analyzes a raw cybersecurity alert  
+   Frontend page: [frontend/app/analyzer/page.tsx](C:/cybersecurity/frontend/app/analyzer/page.tsx)  
+   API client: [frontend/lib/api.ts](C:/cybersecurity/frontend/lib/api.ts)
+
+   The user pastes raw alert text and clicks **Analyze alert**. The frontend sends:
+
+   ```ts
+   POST /analyze-alert
+   ```
+
+   to the FastAPI backend.
+
+3. Backend receives alert analysis request  
+   Route file: [backend/app/routes/alerts.py](C:/cybersecurity/backend/app/routes/alerts.py)  
+   Schema file: [backend/app/schemas/alert.py](C:/cybersecurity/backend/app/schemas/alert.py)
+
+   The backend validates the request using Pydantic:
+
+   ```json
+   {
+     "alert_text": "raw cybersecurity alert text"
+   }
+   ```
+
+4. OpenAI LLM analyzes the alert  
+   Main AI integration file: [backend/app/services/openai_service.py](C:/cybersecurity/backend/app/services/openai_service.py)
+
+   This is where the OpenAI GPT model is used. The backend calls:
+
+   ```py
+   self.client.responses.parse(...)
+   ```
+
+   using the configured OpenAI model from:
+
+   [backend/app/core/config.py](C:/cybersecurity/backend/app/core/config.py)
+
+   Environment variables:
+
+   ```env
+   OPENAI_API_KEY=""
+   OPENAI_MODEL="gpt-5.5"
+   ```
+
+   The model returns structured JSON:
+
+   ```json
+   {
+     "summary": "",
+     "severity": "",
+     "threat_type": "",
+     "recommendation": ""
+   }
+   ```
+
+5. Frontend displays AI result  
+   Result component: [frontend/components/analyzer-result-card.tsx](C:/cybersecurity/frontend/components/analyzer-result-card.tsx)
+
+   The UI shows:
+   - AI summary
+   - severity badge
+   - threat category
+   - recommendation
+   - PDF export button
+
+6. User exports analyzed alert as PDF  
+   PDF helper: [frontend/lib/pdf-export.ts](C:/cybersecurity/frontend/lib/pdf-export.ts)
+
+   This is not OpenAI-powered. It takes the AI result already returned by the backend and generates a local PDF in the browser using `jsPDF`.
+
+---
+
+**Chatbot / RAG Flow**
+
+1. User opens chatbot page  
+   File: [frontend/app/chatbot/page.tsx](C:/cybersecurity/frontend/app/chatbot/page.tsx)
+
+   User asks a cybersecurity question like:
+
+   ```text
+   How should I respond to credential theft?
+   ```
+
+2. Frontend calls backend `/chat` endpoint  
+   API client: [frontend/lib/api.ts](C:/cybersecurity/frontend/lib/api.ts)
+
+   Request:
+
+   ```ts
+   POST /chat
+   ```
+
+3. Backend receives chatbot request  
+   Route file: [backend/app/routes/chat.py](C:/cybersecurity/backend/app/routes/chat.py)  
+   Schema file: [backend/app/schemas/chat.py](C:/cybersecurity/backend/app/schemas/chat.py)
+
+4. RAG pipeline loads cybersecurity knowledge  
+   Main RAG file: [backend/app/services/rag_service.py](C:/cybersecurity/backend/app/services/rag_service.py)
+
+   Local knowledge files:
+
+   - [backend/app/knowledge_base/phishing.md](C:/cybersecurity/backend/app/knowledge_base/phishing.md)
+   - [backend/app/knowledge_base/ransomware.md](C:/cybersecurity/backend/app/knowledge_base/ransomware.md)
+   - [backend/app/knowledge_base/credential_access.md](C:/cybersecurity/backend/app/knowledge_base/credential_access.md)
+   - [backend/app/knowledge_base/network_security.md](C:/cybersecurity/backend/app/knowledge_base/network_security.md)
+
+5. OpenAI embeddings are generated  
+   File: [backend/app/services/rag_service.py](C:/cybersecurity/backend/app/services/rag_service.py)
+
+   The app uses:
+
+   ```py
+   OpenAIEmbeddings(
+       model=settings.openai_embedding_model,
+       api_key=settings.openai_api_key,
+   )
+   ```
+
+   Environment variable:
+
+   ```env
+   OPENAI_EMBEDDING_MODEL="text-embedding-3-small"
+   ```
+
+   These embeddings convert cybersecurity documents into vector representations.
+
+6. ChromaDB stores/retrieves vectors  
+   File: [backend/app/services/rag_service.py](C:/cybersecurity/backend/app/services/rag_service.py)
+
+   Chroma stores the vector database locally:
+
+   ```env
+   CHROMA_PERSIST_DIRECTORY="./chroma_db"
+   ```
+
+   On the first `/chat` request, ChromaDB indexes the Markdown knowledge base. Later requests reuse the saved vector index.
+
+7. Relevant context is retrieved  
+   File: [backend/app/services/rag_service.py](C:/cybersecurity/backend/app/services/rag_service.py)
+
+   The retriever finds the top matching cybersecurity documents:
+
+   ```py
+   retriever = vector_store.as_retriever(search_kwargs={"k": 3})
+   documents = retriever.invoke(question)
+   ```
+
+8. OpenAI LLM answers using retrieved context  
+   File: [backend/app/services/rag_service.py](C:/cybersecurity/backend/app/services/rag_service.py)
+
+   The app creates a prompt containing:
+
+   - system instruction
+   - retrieved context
+   - user question
+
+   Then it calls:
+
+   ```py
+   ChatOpenAI(
+       model=settings.openai_model,
+       api_key=settings.openai_api_key,
+       temperature=0,
+   )
+   ```
+
+   This is the second main OpenAI LLM usage in the app.
+
+9. Frontend displays chatbot answer and sources  
+   File: [frontend/app/chatbot/page.tsx](C:/cybersecurity/frontend/app/chatbot/page.tsx)
+
+   The chatbot displays:
+   - user message
+   - AI response
+   - typing animation
+   - retrieved source files
+
+---
+
+**Where OpenAI Is Used**
+
+1. Alert Analyzer GPT model  
+   File: [backend/app/services/openai_service.py](C:/cybersecurity/backend/app/services/openai_service.py)
+
+   Purpose:
+   - summarize raw alerts
+   - classify severity
+   - identify threat type
+   - recommend remediation
+
+2. RAG embeddings  
+   File: [backend/app/services/rag_service.py](C:/cybersecurity/backend/app/services/rag_service.py)
+
+   Purpose:
+   - convert cybersecurity knowledge documents into embeddings
+   - store searchable vectors in ChromaDB
+
+3. RAG chatbot GPT model  
+   File: [backend/app/services/rag_service.py](C:/cybersecurity/backend/app/services/rag_service.py)
+
+   Purpose:
+   - answer user cybersecurity questions
+   - use retrieved context from local knowledge base
+   - return grounded answer with sources
+
+**Important Config Files**
+
+- Backend env: [backend/.env](C:/cybersecurity/backend/.env)
+- Backend env example: [backend/.env.example](C:/cybersecurity/backend/.env.example)
+- Frontend env example: [frontend/.env.example](C:/cybersecurity/frontend/.env.example)
+- Backend settings: [backend/app/core/config.py](C:/cybersecurity/backend/app/core/config.py)
+- Frontend API client: [frontend/lib/api.ts](C:/cybersecurity/frontend/lib/api.ts)
+
+**Simple Architecture Summary**
+
+```text
+Frontend
+  Dashboard
+  Alert Analyzer
+  Chatbot
+  Reports
+      |
+      v
+FastAPI Backend
+  /analyze-alert  ---> OpenAI GPT model
+  /chat           ---> ChromaDB retrieval + OpenAI embeddings + OpenAI GPT model
+      |
+      v
+Local Knowledge Base
+  Markdown cybersecurity documents
+```
+
+In short: OpenAI is used for alert intelligence, embeddings, and RAG chatbot answers. ChromaDB stores the local cybersecurity knowledge vectors, and the frontend consumes everything through typed API calls.
